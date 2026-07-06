@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #f6f4ef;
+  --color-ink: #15181e;
+  --color-navy: #182338;
+  --color-navy-dark: #0f1728;
+  --color-brass: #a9762f;
+  --color-brass-light: #c99a56;
+  --color-slate: #5b6472;
+  --color-line: #e1ddd3;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-navy: var(--color-navy);
+  --color-navy-dark: var(--color-navy-dark);
+  --color-brass: var(--color-brass);
+  --color-brass-light: var(--color-brass-light);
+  --color-slate: var(--color-slate);
+  --color-line: var(--color-line);
+
+  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Section mark used as the site's recurring numbering device (section symbol) */
+.section-mark::before {
+  content: "\00a7";
+  margin-right: 0.35em;
+  color: var(--color-brass);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}

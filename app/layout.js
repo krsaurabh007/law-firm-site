@@ -10,6 +10,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import DisclaimerModal from "@/components/DisclaimerModal";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = {
@@ -72,6 +73,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <DisclaimerModal />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -8,7 +8,7 @@ export const metadata = {
 
 const milestones = [
   {
-    year: "2016",
+    year: "2024",
     title: "Firm founded",
     text: `${siteConfig.founderName} established the firm in Pune, starting with corporate advisory and property matters.`,
   },

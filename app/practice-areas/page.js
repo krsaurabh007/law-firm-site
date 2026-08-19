@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = {
   title: "Practice Areas",
-  description: `Corporate, property, family, and civil law services offered by ${siteConfig.firmName} in Pune.`,
+  description: `Cyber, civil, criminal, family, property, and documentation law services offered by ${siteConfig.firmName} in Pimpri-Chinchwad and Pune.`,
 };
 
 export default function PracticeAreasPage() {
@@ -16,8 +16,8 @@ export default function PracticeAreasPage() {
         Where we advise.
       </h1>
       <p className="mt-5 max-w-xl text-slate">
-        Four core areas of practice, each handled with the same direct, plain-language
-        approach.
+        {practiceAreas.length} core areas of practice, each handled with the same direct,
+        plain-language approach.
       </p>
 
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

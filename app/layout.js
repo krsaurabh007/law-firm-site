@@ -16,13 +16,13 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.firmName} | Law Firm in Pune`,
+    default: `${siteConfig.firmName} | Law Firm in Pimpri-Chinchwad`,
     template: `%s | ${siteConfig.firmName}`,
   },
   description: siteConfig.metaDescription,
   keywords: siteConfig.keywords,
   openGraph: {
-    title: `${siteConfig.firmName} | Law Firm in Pune`,
+    title: `${siteConfig.firmName} | Law Firm in Pimpri-Chinchwad`,
     description: siteConfig.metaDescription,
     url: siteConfig.siteUrl,
     siteName: siteConfig.firmName,
@@ -31,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.firmName} | Law Firm in Pune`,
+    title: `${siteConfig.firmName} | Law Firm in Pimpri-Chinchwad`,
     description: siteConfig.metaDescription,
   },
   robots: {
@@ -46,10 +46,10 @@ export default function RootLayout({ children }) {
     "@type": "LegalService",
     name: siteConfig.firmName,
     description: siteConfig.metaDescription,
-    founder: {
+    founder: siteConfig.proprietors.map((p) => ({
       "@type": "Person",
-      name: siteConfig.founderName,
-    },
+      name: p.name,
+    })),
     foundingDate: String(siteConfig.foundingYear),
     address: {
       "@type": "PostalAddress",
@@ -62,7 +62,7 @@ export default function RootLayout({ children }) {
     telephone: siteConfig.phoneDisplay,
     email: siteConfig.email,
     url: siteConfig.siteUrl,
-    areaServed: "Pune, Maharashtra",
+    areaServed: "Pimpri-Chinchwad, Pune, Maharashtra",
     priceRange: "$$",
   };
 

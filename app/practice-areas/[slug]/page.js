@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SectionLabel from "@/components/SectionLabel";
 import { practiceAreas } from "@/lib/data";
-import { siteConfig } from "@/lib/site-config";
 
 export function generateStaticParams() {
   return practiceAreas.map((area) => ({ slug: area.slug }));
@@ -63,7 +62,7 @@ export default async function PracticeAreaDetail({ params }) {
           href="/contact"
           className="border border-ink bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-brass hover:border-brass"
         >
-          Discuss this with {siteConfig.founderName.split(" ")[1] || "us"}
+          Discuss This Matter With Us
         </Link>
         <Link href="/practice-areas" className="text-sm font-medium text-ink hover:text-brass">
           ← All practice areas

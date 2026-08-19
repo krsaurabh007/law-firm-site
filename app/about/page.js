@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = {
   title: "About the Firm",
-  description: `Learn about ${siteConfig.founderName} and the practice areas covered by ${siteConfig.firmName} in Pune.`,
+  description: `Learn about the proprietors of ${siteConfig.firmName} and the practice areas covered in Pimpri-Chinchwad and Pune.`,
 };
 
 export default function AboutPage() {
@@ -15,31 +15,36 @@ export default function AboutPage() {
         {siteConfig.firmName}
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate">
-        {siteConfig.tagline} Founded in {siteConfig.foundingYear} and based in Pune, the
-        firm advises individuals and businesses on corporate, property, family, and
-        civil matters.
+        {siteConfig.tagline} Established in {siteConfig.foundingYear} and based in
+        Pimpri-Chinchwad, the firm advises individuals and businesses on cyber, civil,
+        criminal, family, property, and documentation matters.
       </p>
 
-      <div className="mt-16 grid gap-10 border-t border-line pt-16 md:grid-cols-3">
-        <div className="md:col-span-1">
-          <p className="font-mono text-xs uppercase tracking-wider text-brass">
-            The Founder
-          </p>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
-            {siteConfig.founderName}
-          </h2>
-          <p className="mt-2 text-sm text-slate">{siteConfig.founderCredentials}</p>
-          <p className="mt-1 text-sm text-slate">{siteConfig.enrolledWith}</p>
+      <div className="mt-16 border-t border-line pt-16">
+        <p className="font-mono text-xs uppercase tracking-wider text-brass">
+          Proprietors
+        </p>
+        <div className="mt-6 grid gap-8 sm:grid-cols-3">
+          {siteConfig.proprietors.map((p) => (
+            <div key={p.name}>
+              <h2 className="font-display text-xl font-semibold text-ink">{p.name}</h2>
+              {p.phoneDisplay && (
+                <a
+                  href={p.phoneHref}
+                  className="mt-1 block text-sm text-slate hover:text-brass"
+                >
+                  {p.phoneDisplay}
+                </a>
+              )}
+            </div>
+          ))}
         </div>
-        <div className="md:col-span-2">
-          <p className="leading-relaxed text-ink/90">{siteConfig.founderBio}</p>
-          <p className="mt-4 leading-relaxed text-ink/90">
-            The firm's approach favours direct client communication, realistic
-            timelines, and plain-language explanations over legal jargon — whether
-            the matter is a straightforward contract review or a multi-year property
-            dispute.
-          </p>
-        </div>
+        <p className="mt-8 leading-relaxed text-ink/90">
+          The firm's approach favours direct client communication, realistic
+          timelines, and plain-language explanations over legal jargon — whether
+          the matter is a straightforward document review or a multi-year property
+          dispute.
+        </p>
       </div>
 
       <div className="mt-16 border-t border-line pt-16">

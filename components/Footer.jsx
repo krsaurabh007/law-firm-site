@@ -9,8 +9,9 @@ export default function Footer() {
           <div className="md:col-span-2">
             <p className="font-display text-xl font-semibold">{siteConfig.firmName}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/70">
-              {siteConfig.tagline} Advising individuals and businesses across Pune on
-              corporate, property, family, and civil matters.
+              {siteConfig.tagline} Advising individuals and businesses across
+              Pimpri-Chinchwad and Pune on cyber, civil, criminal, family, and property
+              matters.
             </p>
             <p className="mt-6 font-mono text-xs uppercase tracking-wider text-brass-light">
               Est. {siteConfig.foundingYear}
@@ -37,11 +38,15 @@ export default function Footer() {
               Contact
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-paper/80">
-              <li>
-                <a href={siteConfig.phoneHref} className="hover:text-brass-light">
-                  {siteConfig.phoneDisplay}
-                </a>
-              </li>
+              {siteConfig.proprietors
+                .filter((p) => p.phoneHref)
+                .map((p) => (
+                  <li key={p.name}>
+                    <a href={p.phoneHref} className="hover:text-brass-light">
+                      {p.name}: {p.phoneDisplay}
+                    </a>
+                  </li>
+                ))}
               <li>
                 <a href={`mailto:${siteConfig.email}`} className="hover:text-brass-light break-all">
                   {siteConfig.email}

@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = {
   title: "Contact",
-  description: `Get in touch with ${siteConfig.firmName} in Pune to schedule a consultation.`,
+  description: `Get in touch with ${siteConfig.firmName} in Pimpri-Chinchwad to schedule a consultation.`,
 };
 
 export default function ContactPage() {
@@ -38,9 +38,19 @@ export default function ContactPage() {
           </div>
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-brass">Phone</p>
-            <a href={siteConfig.phoneHref} className="mt-2 block text-sm text-ink/90 hover:text-brass">
-              {siteConfig.phoneDisplay}
-            </a>
+            <div className="mt-2 space-y-1">
+              {siteConfig.proprietors
+                .filter((p) => p.phoneHref)
+                .map((p) => (
+                  <a
+                    key={p.name}
+                    href={p.phoneHref}
+                    className="block text-sm text-ink/90 hover:text-brass"
+                  >
+                    {p.name} — {p.phoneDisplay}
+                  </a>
+                ))}
+            </div>
           </div>
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-brass">Email</p>

@@ -12,16 +12,16 @@ export default function Home() {
       {/* Hero */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-          <SectionLabel>{siteConfig.firmName} — Pune</SectionLabel>
+          <SectionLabel>{siteConfig.firmName} — Pimpri-Chinchwad</SectionLabel>
           <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink md:text-6xl">
             Clear counsel,
             <br />
             <span className="border-b-4 border-brass">considered outcomes.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate md:text-lg">
-            {siteConfig.founderName} advises individuals and businesses across Pune on
-            corporate, property, family, and civil matters — with direct communication
-            and realistic timelines at every stage.
+            {siteConfig.firmName} advises individuals and businesses across Pimpri-Chinchwad
+            and Pune on cyber, civil, criminal, family, and property matters — with direct
+            communication and realistic timelines at every stage.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
@@ -40,10 +40,14 @@ export default function Home() {
 
           <dl className="mt-20 grid grid-cols-2 gap-8 border-t border-line pt-10 sm:grid-cols-4">
             {[
-              { value: "2016", label: "Founded" },
-              { count: 4, label: "Practice areas" },
-              { value: "Pune", label: "Based & serving" },
-              { count: 10, suffix: "+ yrs", label: "Combined experience" },
+              { value: String(siteConfig.foundingYear), label: "Founded" },
+              { count: practiceAreas.length, label: "Practice areas" },
+              { value: "Pimpri-Chinchwad", label: "Based & serving" },
+              {
+                count: new Date().getFullYear() - siteConfig.foundingYear,
+                suffix: "+ yrs",
+                label: "Since founding",
+              },
             ].map((stat) => (
               <div key={stat.label}>
                 <dt className="font-mono text-2xl font-medium text-ink md:text-3xl">
@@ -91,16 +95,20 @@ export default function Home() {
           <div className="md:col-span-2">
             <SectionLabel dark>About the Firm</SectionLabel>
             <h2 className="mt-3 font-display text-3xl font-semibold md:text-4xl">
-              Built around one advocate's practice, not a volume model.
+              Direct access to the advocates handling your matter.
             </h2>
           </div>
           <div className="md:col-span-3">
             <p className="text-base leading-relaxed text-paper/80">
-              {siteConfig.founderBio}
+              {siteConfig.firmName} is led by three proprietor advocates who work
+              directly with clients through the life of a matter, across cyber, civil,
+              criminal, family, and property law.
             </p>
-            <p className="mt-4 font-mono text-sm text-brass-light">
-              {siteConfig.founderName} — {siteConfig.founderCredentials}
-            </p>
+            <ul className="mt-4 space-y-1 font-mono text-sm text-brass-light">
+              {siteConfig.proprietors.map((p) => (
+                <li key={p.name}>{p.name}</li>
+              ))}
+            </ul>
             <Link
               href="/about"
               className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-paper hover:text-brass-light"

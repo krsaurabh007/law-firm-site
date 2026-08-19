@@ -1,39 +1,32 @@
 import SectionLabel from "@/components/SectionLabel";
 import { siteConfig } from "@/lib/site-config";
+import { practiceAreas } from "@/lib/data";
 
 export const metadata = {
   title: "Achievements & Milestones",
-  description: `Milestones and track record of ${siteConfig.firmName}, a law firm based in Pune.`,
+  description: `Milestones and track record of ${siteConfig.firmName}, a law firm based in Pimpri-Chinchwad.`,
 };
 
 const milestones = [
   {
-    year: "2024",
+    year: String(siteConfig.foundingYear),
     title: "Firm founded",
-    text: `${siteConfig.founderName} established the firm in Pune, starting with corporate advisory and property matters.`,
+    text: `${siteConfig.firmName} was established in Pimpri-Chinchwad by ${siteConfig.proprietors
+      .map((p) => p.name)
+      .join(", ")}.`,
   },
   {
-    year: "2019",
-    title: "Practice expanded",
-    text: "Added dedicated family law and civil litigation practice areas in response to client demand.",
-  },
-  {
-    year: "2022",
-    title: "Corporate client base grew",
-    text: "Began advising a growing base of small and mid-sized businesses on an ongoing retainer basis.",
-  },
-  {
-    year: "2025",
-    title: "Present day",
-    text: "Continuing to advise individuals and businesses across Pune, with a focus on direct communication and realistic case handling.",
+    year: "Present",
+    title: "Today",
+    text: "The firm advises clients across cyber, civil, criminal, family, and property law, and related documentation matters.",
   },
 ];
 
 const stats = [
-  ["10+", "Years combined experience"],
-  ["4", "Core practice areas"],
-  ["Pune", "Primary jurisdiction"],
-  ["1:1", "Client-to-advocate contact"],
+  [String(siteConfig.foundingYear), "Year established"],
+  [String(practiceAreas.length), "Practice areas"],
+  [String(siteConfig.proprietors.length), "Proprietor advocates"],
+  ["Pimpri-Chinchwad", "Primary jurisdiction"],
 ];
 
 export default function AchievementsPage() {
@@ -67,11 +60,6 @@ export default function AchievementsPage() {
           </div>
         ))}
       </div>
-
-      <p className="mt-16 border-t border-line pt-8 text-xs leading-relaxed text-slate">
-        Figures above are illustrative and will be updated with the firm's actual case
-        history and milestones.
-      </p>
     </div>
   );
 }
